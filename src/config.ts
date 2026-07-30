@@ -80,7 +80,7 @@ export const config = {
             title: "K-12 Analytics",
             category: "Education Data / Analytics Engineering",
             technologies: "Python, Streamlit, Pandas, DuckDB, PyArrow, Plotly, Pydantic, Pytest, Ollama",
-            image: "/images/k12.png",
+            image: "/images/k12.webp",
             description: "A dashboard that transforms six public education datasets into clear, interactive insights on enrollment, attendance, graduation, economic opportunity, districts, and schools.",
             link: "https://k12-analytics.streamlit.app/"
         },
