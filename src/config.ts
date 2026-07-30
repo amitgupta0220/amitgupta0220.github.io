@@ -77,12 +77,12 @@ export const config = {
     projects: [
         {
             id: 1,
-            title: "Hospitality Data Lakehouse",
-            category: "Data Engineering",
-            technologies: "Python, SQL, AWS S3, Amazon RDS, Airflow, dbt",
-            image: "/images/drishti.png",
-            description: "A multi-source data platform that ingests operational records, applies validation and standardization rules, and publishes trusted datasets for analytics and reporting.",
-            link: "https://github.com/amitgupta0220/"
+            title: "K-12 Analytics",
+            category: "Education Data / Analytics Engineering",
+            technologies: "Python, Streamlit, Pandas, DuckDB, PyArrow, Plotly, Pydantic, Pytest, Ollama",
+            image: "/images/k12.png",
+            description: "A dashboard that transforms six public education datasets into clear, interactive insights on enrollment, attendance, graduation, economic opportunity, districts, and schools.",
+            link: "https://k12-analytics.streamlit.app/"
         },
         {
             id: 2,
