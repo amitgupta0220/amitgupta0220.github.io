@@ -127,7 +127,7 @@
   box-shadow: 0 8px 30px rgba(194, 164, 255, 0.25);
 }
 
-.techstack-item img {
+.techstack-item svg {
   width: 30px;
   height: 30px;
   object-fit: contain;
@@ -136,7 +136,7 @@
   transition: filter 0.3s ease, opacity 0.3s ease;
 }
 
-.techstack-item:hover img {
+.techstack-item:hover svg {
   filter: none;
   opacity: 1;
 }
@@ -167,7 +167,7 @@
     height: 62px;
   }
   
-  .techstack-item img {
+  .techstack-item svg {
     width: 26px;
     height: 26px;
   }
@@ -197,7 +197,7 @@
     padding: 6px;
   }
   
-  .techstack-item img {
+  .techstack-item svg {
     width: 22px;
     height: 22px;
   }
@@ -228,7 +228,7 @@
     border-radius: 8px;
   }
   
-  .techstack-item img {
+  .techstack-item svg {
     width: 20px;
     height: 20px;
   }

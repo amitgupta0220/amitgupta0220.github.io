@@ -1,8 +1,9 @@
+import { useEffect, useRef } from "react";
 import "./styles/TechStackNew.css";
 
 interface TechItem {
   name: string;
-  icon: string;
+  icon: string; // symbol id in /images/tech-sprite.svg
   url: string;
 }
 
@@ -11,80 +12,100 @@ interface TechItem {
 const techStack: TechItem[][] = [
   // Row 1 - 12 items (largest)
   [
-    { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", url: "https://python.org" },
-    { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
-    { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", url: "https://typescriptlang.org" },
-    { name: "C", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg", url: "https://en.cppreference.com/w/c" },
-    { name: "C++", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg", url: "https://isocpp.org" },
-    { name: "Kotlin", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg", url: "https://kotlinlang.org" },
-    { name: "HTML", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
-    { name: "CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", url: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
-    { name: "Bash", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg", url: "https://www.gnu.org/software/bash/" },
-    { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", url: "https://react.dev" },
-    { name: "Next.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", url: "https://nextjs.org" },
-    { name: "Bootstrap", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg", url: "https://getbootstrap.com" },
+    { name: "Python", icon: "t-python", url: "https://python.org" },
+    { name: "JavaScript", icon: "t-javascript", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+    { name: "TypeScript", icon: "t-typescript", url: "https://typescriptlang.org" },
+    { name: "C", icon: "t-c", url: "https://en.cppreference.com/w/c" },
+    { name: "C++", icon: "t-cpp", url: "https://isocpp.org" },
+    { name: "Kotlin", icon: "t-kotlin", url: "https://kotlinlang.org" },
+    { name: "HTML", icon: "t-html", url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+    { name: "CSS", icon: "t-css", url: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+    { name: "Bash", icon: "t-bash", url: "https://www.gnu.org/software/bash/" },
+    { name: "React", icon: "t-react", url: "https://react.dev" },
+    { name: "Next.js", icon: "t-nextjs", url: "https://nextjs.org" },
+    { name: "Bootstrap", icon: "t-bootstrap", url: "https://getbootstrap.com" },
   ],
   // Row 2 - 10 items
   [
-    { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", url: "https://nodejs.org" },
-    { name: "Django", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg", url: "https://djangoproject.com" },
-    { name: "Flask", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg", url: "https://flask.palletsprojects.com" },
-    { name: "FastAPI", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg", url: "https://fastapi.tiangolo.com" },
-    { name: "TensorFlow", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg", url: "https://tensorflow.org" },
-    { name: "PyTorch", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg", url: "https://pytorch.org" },
-    { name: "Scikit-learn", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg", url: "https://scikit-learn.org" },
-    { name: "OpenCV", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg", url: "https://opencv.org" },
-    { name: "NumPy", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg", url: "https://numpy.org" },
-    { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg", url: "https://tailwindcss.com" },
+    { name: "Node.js", icon: "t-nodejs", url: "https://nodejs.org" },
+    { name: "Django", icon: "t-django", url: "https://djangoproject.com" },
+    { name: "Flask", icon: "t-flask", url: "https://flask.palletsprojects.com" },
+    { name: "FastAPI", icon: "t-fastapi", url: "https://fastapi.tiangolo.com" },
+    { name: "TensorFlow", icon: "t-tensorflow", url: "https://tensorflow.org" },
+    { name: "PyTorch", icon: "t-pytorch", url: "https://pytorch.org" },
+    { name: "Scikit-learn", icon: "t-scikit-learn", url: "https://scikit-learn.org" },
+    { name: "OpenCV", icon: "t-opencv", url: "https://opencv.org" },
+    { name: "NumPy", icon: "t-numpy", url: "https://numpy.org" },
+    { name: "Tailwind", icon: "t-tailwind", url: "https://tailwindcss.com" },
   ],
   // Row 3 - 8 items
   [
-    { name: "Pandas", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg", url: "https://pandas.pydata.org" },
-    { name: "MySQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", url: "https://mysql.com" },
-    { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", url: "https://postgresql.org" },
-    { name: "MongoDB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", url: "https://mongodb.com" },
-    { name: "Firebase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg", url: "https://firebase.google.com" },
-    { name: "Redis", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg", url: "https://redis.io" },
-    { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", url: "https://docker.com" },
-    { name: "Azure", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg", url: "https://azure.microsoft.com" },
+    { name: "Pandas", icon: "t-pandas", url: "https://pandas.pydata.org" },
+    { name: "MySQL", icon: "t-mysql", url: "https://mysql.com" },
+    { name: "PostgreSQL", icon: "t-postgresql", url: "https://postgresql.org" },
+    { name: "MongoDB", icon: "t-mongodb", url: "https://mongodb.com" },
+    { name: "Firebase", icon: "t-firebase", url: "https://firebase.google.com" },
+    { name: "Redis", icon: "t-redis", url: "https://redis.io" },
+    { name: "Docker", icon: "t-docker", url: "https://docker.com" },
+    { name: "Azure", icon: "t-azure", url: "https://azure.microsoft.com" },
   ],
   // Row 4 - 6 items
   [
-    { name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", url: "https://git-scm.com" },
-    { name: "GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", url: "https://github.com" },
-    { name: "Linux", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg", url: "https://linux.org" },
-    { name: "AWS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg", url: "https://aws.amazon.com" },
-    { name: "VS Code", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg", url: "https://code.visualstudio.com" },
-    { name: "Vercel", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg", url: "https://vercel.com" },
+    { name: "Git", icon: "t-git", url: "https://git-scm.com" },
+    { name: "GitHub", icon: "t-github", url: "https://github.com" },
+    { name: "Linux", icon: "t-linux", url: "https://linux.org" },
+    { name: "AWS", icon: "t-aws", url: "https://aws.amazon.com" },
+    { name: "VS Code", icon: "t-vs-code", url: "https://code.visualstudio.com" },
+    { name: "Vercel", icon: "t-vercel", url: "https://vercel.com" },
   ],
   // Row 5 - 4 items
   [
-    { name: "Jupyter", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg", url: "https://jupyter.org" },
-    { name: "Figma", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg", url: "https://figma.com" },
-    { name: "Postman", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg", url: "https://postman.com" },
-    { name: "Photoshop", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-original.svg", url: "https://adobe.com/products/photoshop" },
+    { name: "Jupyter", icon: "t-jupyter", url: "https://jupyter.org" },
+    { name: "Figma", icon: "t-figma", url: "https://figma.com" },
+    { name: "Postman", icon: "t-postman", url: "https://postman.com" },
+    { name: "Photoshop", icon: "t-photoshop", url: "https://adobe.com/products/photoshop" },
   ],
   // Row 6 - 2 items (tip of pyramid)
   [
-    { name: "Hugging Face", icon: "https://huggingface.co/front/assets/huggingface_logo-noborder.svg", url: "https://huggingface.co" },
-    { name: "MS Office", icon: "https://img.icons8.com/color/48/microsoft-office-2019.png", url: "https://www.microsoft.com/microsoft-365" },
+    { name: "Hugging Face", icon: "t-hugging-face", url: "https://huggingface.co" },
+    { name: "MS Office", icon: "t-ms-office", url: "https://www.microsoft.com/microsoft-365" },
   ],
 ];
 
 const TechStackNew = () => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Only fetch and play the background video once the section is near the viewport.
+  useEffect(() => {
+    const root = rootRef.current;
+    const video = videoRef.current;
+    if (!root || !video) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        if (!video.getAttribute("src")) video.src = "/video/video.webm";
+        video.play().catch(() => {});
+        observer.disconnect();
+      },
+      { rootMargin: "300px 0px" }
+    );
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="techstack-new">
+    <div className="techstack-new" ref={rootRef}>
       {/* Video Background */}
       <div className="techstack-video-container">
         <video
-          autoPlay
+          ref={videoRef}
+          preload="none"
           loop
           muted
           playsInline
           className="techstack-video"
-        >
-          <source src="/video/video.webm" type="video/webm" />
-        </video>
+        />
         {/* Dark Overlay */}
         <div className="techstack-overlay"></div>
       </div>
@@ -106,7 +127,9 @@ const TechStackNew = () => {
                   title={tech.name}
                   data-cursor="disable"
                 >
-                  <img src={tech.icon} alt={tech.name} />
+                  <svg role="img" aria-label={tech.name}>
+                    <use href={"/images/tech-sprite.svg#" + tech.icon} />
+                  </svg>
                   <span>{tech.name}</span>
                 </a>
               ))}
