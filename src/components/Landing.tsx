@@ -31,7 +31,7 @@ const Landing = ({ children }: PropsWithChildren) => {
           </div>
           {/* Mobile photo - shows only on mobile when 3D character is hidden */}
           <div className="mobile-photo">
-            <img src="/images/mypicnbg.png" alt="Amit Gupta" />
+            <img src="/images/mypicnbg.webp" alt="Amit Gupta" width="760" height="948" fetchPriority="high" decoding="async" />
           </div>
         </div>
         {children}
