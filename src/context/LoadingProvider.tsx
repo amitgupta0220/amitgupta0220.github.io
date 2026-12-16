@@ -5,7 +5,6 @@ import {
   useEffect,
   useState,
 } from "react";
-import Loading from "../components/Loading";
 
 interface LoadingType {
   isLoading: boolean;
@@ -16,11 +15,8 @@ interface LoadingType {
 export const LoadingContext = createContext<LoadingType | null>(null);
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
-  const [isLoading, setIsLoading] = useState(() => {
-    // Skip loading on mobile
-    if (window.innerWidth <= 768) return false;
-    return true;
-  });
+  // The page is visible immediately; there is no blocking loader overlay.
+  const [isLoading, setIsLoading] = useState(false);
   const [loading, setLoading] = useState(0);
 
   const value = {
@@ -29,23 +25,30 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
     setLoading,
   };
   useEffect(() => {
-    // Auto-start animations on mobile since there's no 3D model
-    if (window.innerWidth <= 768) {
+    // Run the intro animation right after first paint, on all screen sizes.
+    let cancelled = false;
+    let tries = 0;
+    const start = () => {
+      if (cancelled) return;
+      // Wait for the lazy-loaded landing section to mount.
+      if (!document.querySelector(".landing-intro h1") && tries++ < 200) {
+        setTimeout(start, 50);
+        return;
+      }
       import("../components/utils/initialFX").then((module) => {
-        if (module.initialFX) {
-          setTimeout(() => {
-            module.initialFX();
-          }, 100);
-        }
+        if (!cancelled && module.initialFX) module.initialFX();
       });
-    }
+    };
+    requestAnimationFrame(() => requestAnimationFrame(start));
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {}, [loading]);
 
   return (
     <LoadingContext.Provider value={value as LoadingType}>
-      {isLoading && <Loading percent={loading} />}
       <main className="main-body">{children}</main>
     </LoadingContext.Provider>
   );

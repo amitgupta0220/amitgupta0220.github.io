@@ -7,7 +7,7 @@ export function initialFX() {
   if (lenis) {
     lenis.start();
   }
-  document.getElementsByTagName("main")[0].classList.add("main-active");
+  // Content is already visible; do not re-hide it via .main-active.
   gsap.to("body", {
     backgroundColor: "#0b080c",
     duration: 0.5,
