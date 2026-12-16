@@ -361,7 +361,7 @@ const Play = () => {
           <div className="player-bar opponent-bar">
             <div className="player-info">
               <div className="player-avatar">
-                <img src="/images/mypic.jpeg" alt="Amit Gupta" />
+                <img src="/images/mypic.webp" alt="Amit Gupta" />
               </div>
               <div className="player-details">
                 <span className="player-name">Amit Gupta</span>
