@@ -1,9 +1,13 @@
 export const config = {
-    // One line under the name. The second part is shown in italics.
     hero: {
-        line: "makes data flow.",
-        summary: "AI engineer and full-stack developer in Pensacola, Florida. I turn complex business problems into practical systems that are easy to use, monitor and scale.",
+        role: "Software engineer working with data and AI",
+        summary: "I build data pipelines, full-stack apps and AI tools. Right now I'm a data engineer at Amay LLC in Pensacola, Florida, building the AWS data platform for a multi-location hospitality business. Outside work I make developer tools for AI agents and write about keeping them safe.",
     },
+    writing: [
+        { title: "Read-Only First: Guardrails for Autonomous AI Agents", note: "Five rules that let an agent run unattended without wrecking your data.", url: "https://medium.com/@testing.debugging111/read-only-first-guardrails-for-autonomous-ai-agents-abfd3b0d9f0c" },
+        { title: "You Can't Stop a Web Page From Giving Your Agent Orders. Make Them Harmless.", note: "On prompt injection, and limiting what a fooled agent can do.", url: "https://medium.com/@testing.debugging111/you-cant-stop-a-web-page-from-giving-your-agent-orders-make-them-harmless-292780661030" },
+        { title: "Building AI-Powered Applications: A Comprehensive Guide for Developers", note: "Putting an AI feature together, from the backend to the interface.", url: "https://medium.com/@testing.debugging111/building-ai-powered-applications-a-comprehensive-guide-for-developers-d7e5352c5477" }
+    ],
     // Put the PDF in public/ and its path here (e.g. "/resume.pdf") to turn on the Resume link.
     resume: "",
     techStack: [
@@ -141,6 +145,12 @@ export const config = {
             technologies: "JavaScript, Node.js, Claude Code plugins and hooks, HTML, CSS",
             image: "/images/druh-portfolio-cover.webp",
             description: "A Claude Code plugin that shows what Claude is doing to your project, in plain words. It adds a small team of agents and a local dashboard to follow each step, answer permission requests, stop a run and change the look. Built with Claude as co-author.",
+            problem: "When Claude Code works on your project, it is hard to follow what it did and why.",
+            built: "A plugin that adds a small team of agents and a dashboard on your own computer. You follow each step in plain words, answer permission requests, stop a run and change the look.",
+            result: "Version 0.1.0, early. Built with Claude as co-author. The code is not public yet.",
+            shot: "/images/shots/druh.webp",
+            alt: "The D'RUH dashboard showing which part of a project is being changed and each step in a sentence",
+            shot2: "/images/shots/druh-asking.webp",
             link: ""
         },
         {
@@ -150,6 +160,12 @@ export const config = {
             technologies: "Python, Streamlit, Pandas, DuckDB, PyArrow, Plotly, Pydantic, Pytest, Ollama",
             image: "/images/k12.webp",
             description: "A dashboard that transforms six public education datasets into clear, interactive insights on enrollment, attendance, graduation, economic opportunity, districts, and schools.",
+            problem: "Public school data for one region arrives as six Excel and CSV files that don't share a shape.",
+            built: "A tested pipeline that turns them into six Parquet tables and a read-only DuckDB database, with a Streamlit dashboard on top. An optional local model only plans a query; Python does every calculation.",
+            result: "Covers 14 districts and 105 schools.",
+            shot: "/images/shots/k12.webp",
+            alt: "Executive overview page with enrollment, attendance and absence figures",
+            shot2: "",
             link: "https://k12-analytics.streamlit.app/"
         },
         {
@@ -159,6 +175,12 @@ export const config = {
             technologies: "React, Flask, Python, LangChain, ChromaDB, TailwindCSS",
             image: "/images/researchify-portfolio-cover.webp",
             description: "An AI-powered document intelligence platform that lets users upload PDFs, generate summaries, retrieve relevant information through semantic search, and chat with their documents.",
+            problem: "Finding one thing in a long paper means reading all of it.",
+            built: "Upload a PDF and get summaries of its text, tables and images, search it by meaning with ChromaDB, and ask it questions in a chat.",
+            result: "",
+            shot: "/images/shots/researchify.webp",
+            alt: "Researchify home page listing upload, summaries and chat",
+            shot2: "",
             link: "https://github.com/amitgupta0220/Reseachify"
         },
         {
@@ -168,6 +190,12 @@ export const config = {
             technologies: "Python, Flask, OpenAI API, MySQL, Pandas",
             image: "/images/natural-language-to-sql-portfolio.webp",
             description: "An AI-powered application that converts plain-English questions into executable SQL, runs queries against MySQL databases, displays structured results, and supports CSV export.",
+            problem: "People who don't write SQL still have questions for their database.",
+            built: "A Flask app that reads the schema, asks OpenAI to write the query, runs it on MySQL and shows both the SQL and the rows, with CSV export.",
+            result: "",
+            shot: "/images/shots/sql.webp",
+            alt: "A plain English question, the SQL written for it and the result table",
+            shot2: "",
             link: "https://github.com/amitgupta0220/Natural_language_to_SQL"
         },
         {
@@ -177,6 +205,12 @@ export const config = {
             technologies: "React, TypeScript, Vite, Responsive CSS, Vercel",
             image: "/images/royal-peacock-portfolio-cover.webp",
             description: "A responsive marketing website for a premium painting company, featuring service pages, project galleries, customer trust signals, and conversion-focused estimate workflows.",
+            problem: "A painting company in Dallas-Fort Worth needed a website that brings in estimate requests.",
+            built: "A single page in React and TypeScript with services, gallery, reviews, service areas and an estimate form. All its text lives in one data file.",
+            result: "Live at royalpeacockpainting.com.",
+            shot: "/images/shots/royal-peacock.webp",
+            alt: "Royal Peacock Painting home page",
+            shot2: "",
             link: "https://royalpeacockpainting.com"
         }
         ,
@@ -187,6 +221,12 @@ export const config = {
             technologies: "Python, OpenCV, TensorFlow, MobileNet, Tkinter, LabelImg",
             image: "/images/drishyam-portfolio-cover.webp",
             description: "An assistive computer-vision prototype that captures webcam or video frames, detects visual cues, and supports communication workflows for deaf and speech-impaired users.",
+            problem: "",
+            built: "",
+            result: "",
+            shot: "",
+            alt: "",
+            shot2: "",
             link: "https://github.com/amitgupta0220/DRISHYAM"
         }
         ,
@@ -197,6 +237,12 @@ export const config = {
             technologies: "Python, FastAPI, PostgreSQL, Next.js, OCR, Docker, Power BI",
             image: "/images/bira-portfolio-cover.webp",
             description: "A hotel PDF intelligence platform that classifies scanned reports, extracts operational data, detects duplicates and outliers, and publishes trusted analytics through a web dashboard.",
+            problem: "Hotel teams have revenue and occupancy figures locked inside PDF reports.",
+            built: "A pipeline that classifies scanned reports, extracts the figures, checks duplicates and outliers, and stores clean records in Postgres, with a FastAPI service and a Next.js dashboard. Unknown layouts are set aside for review.",
+            result: "Handles five report types, shown with sanitized sample data.",
+            shot: "/images/bira-portfolio-cover.webp",
+            alt: "Illustration of the Bira dashboard",
+            shot2: "",
             link: "https://github.com/amitgupta0220/Bira"
         }
         ,
@@ -207,6 +253,12 @@ export const config = {
             technologies: "React, Three.js, Flask, PyTorch, Pix2Vox, ShapeNet",
             image: "/images/2d-to-3d-portfolio-cover.webp",
             description: "A full-stack deep-learning application that converts uploaded 2D images into downloadable 3D models and renders them in an interactive browser-based viewer.",
+            problem: "",
+            built: "",
+            result: "",
+            shot: "",
+            alt: "",
+            shot2: "",
             link: "https://github.com/amitgupta0220/2Dto3D"
         }
 

@@ -15,11 +15,11 @@ const expectAll = (text, wanted) =>
 test("title, hero and about text", async ({ page }) => {
   await expect(page).toHaveTitle(/Amit Gupta/);
   expectAll(await textOf(page.locator(".hero")), hero);
-  expectAll(await textOf(page.locator("#about")), [about]);
+  expectAll(await textOf(page.locator(".hero")), [about]);
 });
 
 test("both skill groups with every tool", async ({ page }) => {
-  const text = await textOf(page.locator("#about"));
+  const text = await textOf(page.locator("#stack"));
   for (const [title, tools] of Object.entries(skillGroups)) expectAll(text, [title, ...tools]);
 });
 
@@ -49,5 +49,17 @@ test("All Works lists every project with its link", async ({ page }) => {
   for (const [name, href] of Object.entries(projects)) {
     const card = page.locator(".card").filter({ has: page.getByRole("heading", { name, exact: true }) });
     await expect(card.getByRole("link"), name).toHaveAttribute("href", href);
+  }
+});
+
+test("each main project says the problem and what was built", async ({ page }) => {
+  const showcases = page.locator(".showcase");
+  expect(await showcases.count()).toBeGreaterThanOrEqual(6);
+  for (const showcase of await showcases.all()) {
+    await expect(showcase.getByText("The problem")).toBeAttached();
+    await expect(showcase.getByText("What I built")).toBeAttached();
+    const image = showcase.locator("img").first();
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   }
 });

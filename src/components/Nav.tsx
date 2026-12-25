@@ -6,8 +6,9 @@ const Nav = () => (
       {config.developer.name}
     </a>
     <div className="nav-links">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
+      <a href="#work">Projects</a>
+      <a href="#career">Experience</a>
+      <a href="#writing">Writing</a>
       <a href="#contact">Contact</a>
       {config.resume ? (
         <a className="accent" href={config.resume} target="_blank" rel="noopener noreferrer">

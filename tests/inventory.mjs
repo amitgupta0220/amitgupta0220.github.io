@@ -1,8 +1,8 @@
 // What the site must keep, written out by hand on purpose: if the tests read
 // src/config.ts, deleting something there would also delete its test.
 // Adding things is fine. Remove a line only when you mean to drop it.
-export const hero = ["Amit", "Gupta", "AI Engineer", "Full-Stack Developer"];
-export const about = "I build reliable data pipelines, scalable applications, and intelligent tools";
+export const hero = ["Amit", "Gupta", "Software engineer", "AI", "full-stack"];
+export const about = "I build data pipelines, full-stack apps and AI tools";
 export const skillGroups = {
   "DATA, CLOUD & AI": [
     "Python",
