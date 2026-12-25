@@ -20,12 +20,12 @@ const MyWorks = () => {
       <div className="myworks-grid">
         {config.projects.map((project, index) => (
           <a
-            href={project.link}
+            href={project.link || undefined}
             target="_blank"
             rel="noopener noreferrer"
             className="myworks-card"
             key={project.id}
-            aria-label={`View ${project.title} project`}
+            aria-label={project.link ? `View ${project.title} project` : project.title}
             data-cursor="disable"
           >
             <div className="myworks-card-number">
@@ -56,7 +56,7 @@ const MyWorks = () => {
               </p>
 
               <span className="myworks-card-link">
-                View project ↗
+                {project.link ? "View project ↗" : "Code not public yet"}
               </span>
             </div>
           </a>

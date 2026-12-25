@@ -76,6 +76,15 @@ export const config = {
     ],
     projects: [
         {
+            id: 8,
+            title: "D'RUH",
+            category: "Developer Tools / AI Agents",
+            technologies: "JavaScript, Node.js, Claude Code plugins and hooks, HTML, CSS",
+            image: "/images/druh-portfolio-cover.webp",
+            description: "A Claude Code plugin that shows what Claude is doing to your project, in plain words. It adds a small team of agents and a local dashboard to follow each step, answer permission requests, stop a run and change the look. Built with Claude as co-author.",
+            link: ""
+        },
+        {
             id: 1,
             title: "K-12 Analytics",
             category: "Education Data / Analytics Engineering",

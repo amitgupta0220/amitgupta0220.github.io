@@ -77,10 +77,10 @@ const Work = () => {
             <a
               className="work-box work-project-link"
               key={project.id}
-              href={project.link}
+              href={project.link || undefined}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`View ${project.title} project`}
+              aria-label={project.link ? `View ${project.title} project` : project.title}
               data-cursor="disable"
             >
               <div className="work-info">
@@ -103,7 +103,7 @@ const Work = () => {
               />
 
               <span className="work-link-label">
-                View project ↗
+                {project.link ? "View project ↗" : "Code not public yet"}
               </span>
             </a>
           ))}
