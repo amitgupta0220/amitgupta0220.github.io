@@ -14,25 +14,25 @@ const expectAll = (text, wanted) =>
 
 test("title, hero and about text", async ({ page }) => {
   await expect(page).toHaveTitle(/Amit Gupta/);
-  expectAll(await textOf(page.locator("#landingDiv")), hero);
+  expectAll(await textOf(page.locator(".hero")), hero);
   expectAll(await textOf(page.locator("#about")), [about]);
 });
 
 test("both skill groups with every tool", async ({ page }) => {
-  const text = await textOf(page.locator(".whatIDO"));
+  const text = await textOf(page.locator("#about"));
   for (const [title, tools] of Object.entries(skillGroups)) expectAll(text, [title, ...tools]);
 });
 
 test("every career entry", async ({ page }) => {
-  expectAll(await textOf(page.locator(".career-section")), career.flat());
+  expectAll(await textOf(page.locator("#career")), career.flat());
 });
 
-test("the home page shows at least five projects", async ({ page }) => {
-  expect(await page.locator("#work .work-project-link").count()).toBeGreaterThanOrEqual(5);
+test("the home page shows every project", async ({ page }) => {
+  expectAll(await textOf(page.locator("#work")), Object.keys(projects));
 });
 
 test("every tech stack item", async ({ page }) => {
-  const names = await page.locator(".techstack-item").evaluateAll((items) => items.map((item) => item.title));
+  const names = await page.locator("#stack li a").evaluateAll((items) => items.map((item) => item.textContent));
   expect(techStack.filter((name) => !names.includes(name))).toEqual([]);
 });
 
@@ -44,10 +44,10 @@ test("contact details and social links", async ({ page }) => {
 });
 
 test("All Works lists every project with its link", async ({ page }) => {
-  await page.getByRole("link", { name: "See All Works" }).dispatchEvent("click");
-  await expect(page.locator(".myworks-card").first()).toBeVisible();
+  await page.getByRole("link", { name: "See all works" }).dispatchEvent("click");
+  await expect(page.locator(".card").first()).toBeVisible();
   for (const [name, href] of Object.entries(projects)) {
-    const card = page.locator(".myworks-card").filter({ has: page.getByRole("heading", { name, exact: true }) });
-    await expect(card, name).toHaveAttribute("href", href);
+    const card = page.locator(".card").filter({ has: page.getByRole("heading", { name, exact: true }) });
+    await expect(card.getByRole("link"), name).toHaveAttribute("href", href);
   }
 });

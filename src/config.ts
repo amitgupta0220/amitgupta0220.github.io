@@ -1,4 +1,63 @@
 export const config = {
+    // One line under the name. The second part is shown in italics.
+    hero: {
+        line: "makes data flow.",
+        summary: "AI engineer and full-stack developer in Pensacola, Florida. I turn complex business problems into practical systems that are easy to use, monitor and scale.",
+    },
+    // Put the PDF in public/ and its path here (e.g. "/resume.pdf") to turn on the Resume link.
+    resume: "",
+    techStack: [
+        { group: "Languages", items: [
+            { name: "Python", url: "https://python.org" },
+            { name: "JavaScript", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+            { name: "TypeScript", url: "https://typescriptlang.org" },
+            { name: "C", url: "https://en.cppreference.com/w/c" },
+            { name: "C++", url: "https://isocpp.org" },
+            { name: "Kotlin", url: "https://kotlinlang.org" },
+            { name: "HTML", url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+            { name: "CSS", url: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+            { name: "Bash", url: "https://www.gnu.org/software/bash/" }
+        ] },
+        { group: "Frameworks", items: [
+            { name: "React", url: "https://react.dev" },
+            { name: "Next.js", url: "https://nextjs.org" },
+            { name: "Bootstrap", url: "https://getbootstrap.com" },
+            { name: "Tailwind", url: "https://tailwindcss.com" },
+            { name: "Node.js", url: "https://nodejs.org" },
+            { name: "Django", url: "https://djangoproject.com" },
+            { name: "Flask", url: "https://flask.palletsprojects.com" },
+            { name: "FastAPI", url: "https://fastapi.tiangolo.com" },
+            { name: "TensorFlow", url: "https://tensorflow.org" },
+            { name: "PyTorch", url: "https://pytorch.org" },
+            { name: "Scikit-learn", url: "https://scikit-learn.org" },
+            { name: "OpenCV", url: "https://opencv.org" },
+            { name: "NumPy", url: "https://numpy.org" },
+            { name: "Pandas", url: "https://pandas.pydata.org" },
+            { name: "Hugging Face", url: "https://huggingface.co" }
+        ] },
+        { group: "Data and cloud", items: [
+            { name: "MySQL", url: "https://mysql.com" },
+            { name: "PostgreSQL", url: "https://postgresql.org" },
+            { name: "MongoDB", url: "https://mongodb.com" },
+            { name: "Firebase", url: "https://firebase.google.com" },
+            { name: "Redis", url: "https://redis.io" },
+            { name: "Docker", url: "https://docker.com" },
+            { name: "Azure", url: "https://azure.microsoft.com" },
+            { name: "AWS", url: "https://aws.amazon.com" },
+            { name: "Vercel", url: "https://vercel.com" }
+        ] },
+        { group: "Tools", items: [
+            { name: "Git", url: "https://git-scm.com" },
+            { name: "GitHub", url: "https://github.com" },
+            { name: "Linux", url: "https://linux.org" },
+            { name: "VS Code", url: "https://code.visualstudio.com" },
+            { name: "Jupyter", url: "https://jupyter.org" },
+            { name: "Figma", url: "https://figma.com" },
+            { name: "Postman", url: "https://postman.com" },
+            { name: "Photoshop", url: "https://adobe.com/products/photoshop" },
+            { name: "MS Office", url: "https://www.microsoft.com/microsoft-365" }
+        ] }
+    ],
     developer: {
         name: "Amit Gupta",
         fullName: "Amit Gupta",
@@ -176,3 +235,4 @@ export const config = {
         }
     }
 };
+export type Project = (typeof config.projects)[number];

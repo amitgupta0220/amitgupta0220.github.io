@@ -4,9 +4,9 @@ import { expect, test } from "./helpers.mjs";
 const open = async (page, name) => {
   await page.goto("/");
   await expect(page.locator("#contact")).toBeAttached();
-  if (name === "All Works") await page.getByRole("link", { name: "See All Works" }).dispatchEvent("click");
-  if (name === "Play") await page.getByRole("link", { name: "Play With Me" }).dispatchEvent("click");
-  const marker = { Home: "#contact", "All Works": ".myworks-card", Play: ".chess-board" }[name];
+  if (name === "All Works") await page.getByRole("link", { name: "See all works" }).dispatchEvent("click");
+  if (name === "Play") await page.getByRole("link", { name: "Play chess with me" }).dispatchEvent("click");
+  const marker = { Home: "#contact", "All Works": ".card", Play: ".chess-board" }[name];
   await expect(page.locator(marker).first()).toBeAttached();
 };
 
@@ -24,12 +24,11 @@ for (const name of ["Home", "All Works", "Play"]) {
 test("on a phone the photo is shown", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, "Home");
-  await expect(page.locator(".mobile-photo img")).toBeVisible();
+  await expect(page.locator(".hero img")).toBeVisible();
 });
 
-// Problems the current design already has, per page. New kinds of problem fail.
-// Shrink these lists as they are fixed.
-const KNOWN = { Home: ["label-content-name-mismatch"], "All Works": ["label-content-name-mismatch"], Play: [] };
+// Problems accepted for now, per page. New kinds of problem fail.
+const KNOWN = { Home: [], "All Works": [], Play: [] };
 
 for (const [name, known] of Object.entries(KNOWN)) {
   test(`${name}: no new serious accessibility problems`, async ({ page }) => {

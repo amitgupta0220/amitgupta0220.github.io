@@ -19,8 +19,7 @@ npm test
 
 - `pages-server.mjs` answers like GitHub Pages does, including the 404s.
 - No test uses the outside network, so it does not check that other websites are up.
-- Tests marked `test.fail` are known bugs. When you fix one, delete `.fail`.
-- `KNOWN` in `layout.spec.mjs` lists accessibility problems the site already has.
+- `KNOWN` in `layout.spec.mjs` lists accessibility problems accepted for now.
 - A new design may change class names. Update the selectors, but keep `inventory.mjs`.
 
 GitHub runs the tests on pull requests and branches. A push to `main` deploys only if they pass.
