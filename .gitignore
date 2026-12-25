@@ -30,3 +30,7 @@ dist-ssr
 backup/
 .env
 redoxchess-engine/
+
+# Test output
+test-results/
+playwright-report/
