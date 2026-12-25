@@ -40,7 +40,8 @@ test("every picture on All Works loads", async ({ page }) => {
 
 for (const path of ["/myworks", "/play"]) {
   test(`opening ${path} directly shows the page`, async ({ page }) => {
-    await page.goto(path);
+    const response = await page.goto(path);
+    expect(response.status()).toBe(200);
     await expect(page.getByRole("link", { name: "Back to Home" })).toBeVisible();
   });
 }

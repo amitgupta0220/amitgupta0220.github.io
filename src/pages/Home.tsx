@@ -59,7 +59,7 @@ const Home = () => {
         <section id="career">
           <h2 className="stop">Where I've been</h2>
           {experiences.map((job) => (
-            <article className="job" key={job.company}>
+            <article className="job" key={`${job.company} ${job.position}`}>
               <p className="dim">{job.period.replace("Present", "now")}</p>
               <div>
                 <h3>{job.position}</h3>

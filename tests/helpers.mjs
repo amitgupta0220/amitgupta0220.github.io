@@ -16,8 +16,7 @@ export const test = base.extend({
       page.on("pageerror", (error) => problems.push(`script error: ${error.message}`));
       page.on("response", (response) => {
         const url = response.url();
-        const isPage = response.request().isNavigationRequest();
-        if (response.status() >= 400 && url.startsWith(BASE_URL) && !isPage && !EXPECTED_MISSING.test(url)) {
+        if (response.status() >= 400 && url.startsWith(BASE_URL) && !EXPECTED_MISSING.test(url)) {
           problems.push(`${response.status()} ${url}`);
         }
       });
