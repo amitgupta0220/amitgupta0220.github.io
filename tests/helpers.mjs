@@ -4,6 +4,10 @@ import { BASE_URL } from "./settings.mjs";
 // Vercel's analytics scripts only exist when Vercel hosts the site.
 const EXPECTED_MISSING = /\/_vercel\//;
 
+// Known bug: GitHub Pages has no file at these addresses. Empty this once it is fixed.
+export const KNOWN_MISSING_PAGES = ["/myworks", "/play"];
+const isKnownMissing = (url) => KNOWN_MISSING_PAGES.includes(new URL(url).pathname);
+
 // Every test gets no outside network, and fails on a script error or a missing file.
 export const test = base.extend({
   problems: [
@@ -16,8 +20,7 @@ export const test = base.extend({
       page.on("pageerror", (error) => problems.push(`script error: ${error.message}`));
       page.on("response", (response) => {
         const url = response.url();
-        const isPage = response.request().isNavigationRequest();
-        if (response.status() >= 400 && url.startsWith(BASE_URL) && !isPage && !EXPECTED_MISSING.test(url)) {
+        if (response.status() >= 400 && url.startsWith(BASE_URL) && !isKnownMissing(url) && !EXPECTED_MISSING.test(url)) {
           problems.push(`${response.status()} ${url}`);
         }
       });

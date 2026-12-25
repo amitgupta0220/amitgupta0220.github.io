@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test } from "./helpers.mjs";
+import { expect, KNOWN_MISSING_PAGES, test } from "./helpers.mjs";
 
 const publicDir = join(import.meta.dirname, "..", "public");
 
@@ -38,10 +38,10 @@ test("every picture on All Works loads", async ({ page }) => {
   }
 });
 
-for (const path of ["/myworks", "/play"]) {
-  // Known bug: GitHub Pages has no file at this address. Delete `.fail` once it is fixed.
-  test.fail(`opening ${path} directly shows the page`, async ({ page }) => {
-    await page.goto(path);
-    await expect(page.getByRole("link", { name: "Back to Home" })).toBeVisible({ timeout: 5_000 });
+for (const path of KNOWN_MISSING_PAGES) {
+  // Passes only while the address is still a 404, so no other failure can hide behind it.
+  test(`known bug: opening ${path} directly is a 404`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response.status()).toBe(404);
   });
 }
