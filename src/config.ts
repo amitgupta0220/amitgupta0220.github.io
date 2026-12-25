@@ -151,6 +151,7 @@ export const config = {
             shot: "/images/shots/druh.webp",
             alt: "The D'RUH dashboard showing which part of a project is being changed and each step in a sentence",
             shot2: "/images/shots/druh-asking.webp",
+            shot2Alt: "A permission request with Yes and No",
             link: ""
         },
         {
@@ -166,6 +167,7 @@ export const config = {
             shot: "/images/shots/k12.webp",
             alt: "Executive overview page with enrollment, attendance and absence figures",
             shot2: "",
+            shot2Alt: "",
             link: "https://k12-analytics.streamlit.app/"
         },
         {
@@ -181,6 +183,7 @@ export const config = {
             shot: "/images/shots/researchify.webp",
             alt: "Researchify home page listing upload, summaries and chat",
             shot2: "",
+            shot2Alt: "",
             link: "https://github.com/amitgupta0220/Reseachify"
         },
         {
@@ -196,6 +199,7 @@ export const config = {
             shot: "/images/shots/sql.webp",
             alt: "A plain English question, the SQL written for it and the result table",
             shot2: "",
+            shot2Alt: "",
             link: "https://github.com/amitgupta0220/Natural_language_to_SQL"
         },
         {
@@ -211,6 +215,7 @@ export const config = {
             shot: "/images/shots/royal-peacock.webp",
             alt: "Royal Peacock Painting home page",
             shot2: "",
+            shot2Alt: "",
             link: "https://royalpeacockpainting.com"
         }
         ,
@@ -227,6 +232,7 @@ export const config = {
             shot: "",
             alt: "",
             shot2: "",
+            shot2Alt: "",
             link: "https://github.com/amitgupta0220/DRISHYAM"
         }
         ,
@@ -243,6 +249,7 @@ export const config = {
             shot: "/images/bira-portfolio-cover.webp",
             alt: "Illustration of the Bira dashboard",
             shot2: "",
+            shot2Alt: "",
             link: "https://github.com/amitgupta0220/Bira"
         }
         ,
@@ -259,6 +266,7 @@ export const config = {
             shot: "",
             alt: "",
             shot2: "",
+            shot2Alt: "",
             link: "https://github.com/amitgupta0220/2Dto3D"
         }
 

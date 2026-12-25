@@ -5,7 +5,7 @@ import Nav from "../components/Nav";
 import ProjectName from "../components/ProjectName";
 import { config, type Project } from "../config";
 
-const host = (url: string) => new URL(url).hostname;
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
 // A project with room to show itself: picture, problem, what was built, outcome.
 const Showcase = ({ project }: { project: Project }) => (
@@ -31,9 +31,7 @@ const Showcase = ({ project }: { project: Project }) => (
         </div>
       )}
     </dl>
-    {project.shot2 && (
-      <img className="shot small" src={project.shot2} alt="A permission request with Yes and No" loading="lazy" />
-    )}
+    {project.shot2 && <img className="shot small" src={project.shot2} alt={project.shot2Alt} loading="lazy" />}
     <p className="dim">{project.technologies}</p>
     {project.link && (
       <p>
