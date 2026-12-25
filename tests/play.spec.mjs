@@ -2,7 +2,7 @@ import { expect, test } from "./helpers.mjs";
 
 const openPlay = async (page) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Play With Me" }).dispatchEvent("click");
+  await page.getByRole("link", { name: "Play chess with me" }).dispatchEvent("click");
   await expect(page.locator(".chess-board")).toBeVisible();
 };
 
